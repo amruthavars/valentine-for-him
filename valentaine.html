@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Love ❤️</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    text-align: center;
+    overflow-x: hidden;
+}
+
+h1, h2 {
+    color: #fff;
+}
+
+.container {
+    padding: 40px;
+    display: none;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background-color: #ff4b5c;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background-color: #ff1e3c;
+}
+
+input {
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    text-align: center;
+}
+
+.heart {
+    position: fixed;
+    color: red;
+    font-size: 20px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% {transform: translateY(100vh);}
+    100% {transform: translateY(-10vh);}
+}
+
+.code-box {
+    background: #000;
+    color: #0f0;
+    padding: 15px;
+    border-radius: 10px;
+    display: inline-block;
+    text-align: left;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🔐 Enter Password To Unlock My Heart</h1>
+<input type="password" id="password" placeholder="Enter secret code">
+<br>
+<button onclick="checkPassword()">Unlock 💖</button>
+
+<div class="container" id="mainContent">
+
+    <h1>🌹 Happy Valentine's Day My Love [SANDESH]🌹</h1>
+
+    <h2>💌 Emotional Mode Activated</h2>
+    <p>
+        You are my peace, my happiness, my favorite notification. ❤️<br>
+        I choose you. Every single day. Forever. 💍
+    </p>
+
+    <h2>😜 Crime Report</h2>
+    <p>
+        Charges against you:<br>
+        Stealing my heart 💘<br>
+        Being too cute 😤<br>
+        Living rent-free in my mind 🧠<br><br>
+        Punishment: Be mine forever 😌
+    </p>
+
+    <h2>💻 Love.exe Running</h2>
+    <div class="code-box">
+if (you == mine) { <br>
+&nbsp;&nbsp;heart.beat(faster); <br>
+&nbsp;&nbsp;smile.activate(); <br>
+&nbsp;&nbsp;forever = true; <br>
+}
+    </div>
+
+    <h2>🧠 Puzzle Time</h2>
+    <p>Decode this: 9 12 15 22 5 25 15 21</p>
+    <input type="text" id="puzzleAnswer" placeholder="Your Answer">
+    <br>
+    <button onclick="checkPuzzle()">Submit Answer</button>
+    <p id="puzzleResult"></p>
+
+    <h2>🌍 Final Message</h2>
+    <p>
+        No matter what happens in life,<br>
+        You will always be my safest choice. ❤️<br><br>
+        I love you more than words can say.
+    </p>
+
+</div>
+
+<script>
+function checkPassword() {
+    var pass = document.getElementById("password").value;
+    if(pass === "iloveyou") {
+        document.getElementById("mainContent").style.display = "block";
+        document.querySelector("h1").style.display = "none";
+        document.getElementById("password").style.display = "none";
+        document.querySelector("button").style.display = "none";
+        startHearts();
+    } else {
+        alert("Wrong password 😜 Try again!");
+    }
+}
+
+function checkPuzzle() {
+    var answer = document.getElementById("puzzleAnswer").value.toLowerCase();
+    if(answer === "i love you") {
+        document.getElementById("puzzleResult").innerHTML = "Correct 💖 I love you more!";
+    } else {
+        document.getElementById("puzzleResult").innerHTML = "Hmm… Try again 😏";
+    }
+}
+
+function startHearts() {
+    setInterval(function() {
+        var heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
